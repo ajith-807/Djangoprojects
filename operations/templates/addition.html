@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container w-50 p-5 mt-5 bg-light text-center">
+    <h2>Addition</h2>
+   <form method="post">
+       {% csrf_token %}
+   <div class="mb-3">
+       <Label class="form-label" >Number 1</Label>
+       <input type="number" class="form-control" name="n1">
+
+   </div>
+      <div class="mb-3">
+       <Label class="form-label" >Number 3</Label>
+       <input type="number" class="form-control" name="n2">
+
+   </div>
+      <input type="submit" class="form-control" value="add">
+       {% if result %}
+    <h2>Sum is {{result}}</h2>
+    {% endif %}
+  </form>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load crispy_forms_tags %}
+<div class="container w-50 p-5 mt-5 fs-6 bg-light text-center">
+    <h2>Book details</h2>
+    <table class="table table-bordered">
+        <tr>
+        <th>title</th>
+
+            <td>{{book.title}}</td>
+        </tr>
+        <tr>
+        <th>author</th>
+
+            <td>{{book.author}}</td>
+        </tr>
+        <tr>
+        <th>language</th>
+
+            <td>{{book.language}}</td>
+        </tr>
+        <tr>
+        <th>price</th>
+
+            <td>{{book.price}}</td>
+        </tr>
+        <tr>
+        <th>pages</th>
+
+            <td>{{book.pages}}</td>
+        </tr>
+        <tr>
+            <th>cover</th>
+            <td><img src="{{book.image.url}}" height="100px" width="100px"></td>
+        </tr>
+
+    </table>
+   <br>
+</div>
+{% endblock %}

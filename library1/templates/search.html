@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container w-75 mx-auto p-5 mt-5 text-center fs-5 border border-3">
+ <h2>Search book</h2>
+ {% if book %}
+ <table class="table table-bordered">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Pages</th>
+        <th>Price</th>
+        <th>Language</th>
+        <th>Cover</th>
+    </tr>
+    <tr>
+    {% for i in book %}
+        <td>{{i.title}}</td>
+        <td>{{i.author}}</td>
+        <td>{{i.pages}}</td>
+        <td>{{i.price}}</td>
+        <td>{{i.language}}</td>
+        <td><img src="{{i.image.url}}" height="100px" width="100px"></td>
+    {% endfor %}
+     {% else %}
+     <h3>No Search results</h3>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container w-50 p-5 mt-5 bg-light text-center">
+    <h2>Body Mass Index</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="row g-3 align-items-center mb-3">
+            <div class="col-md-8">
+                <label class="form-label">Number</label>
+                <input type="number" class="form-control" name="n1" required>
+            </div>
+            <div class="col-md-8">
+                <label class="form-label">Number</label>
+                <input type="number" class="form-control" name="n2" required>
+            </div>
+            <div class="col-md-4 d-flex">
+                <input type="submit" class="btn btn-primary w-100" value="Calculate">
+            </div>
+
+        </div>
+
+        {% if result %}
+            <h2 class="mt-4">BMI is {{ result }}</h2>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}
